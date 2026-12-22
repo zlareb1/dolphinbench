@@ -1,0 +1,22 @@
+# Self-hosted ClickHouse Loom participant run for GPT 5.6 Luna.
+# Put secrets in the environment, never in this file.
+# OPENAI_API_KEY, OPENAI_BASE_URL, LOOM_URL, LOOM_API_KEY, LOOM_ORG, LOOM_OWNER_EMAIL.
+release: ../..
+output: ../../tmp/clickhouse-loom
+adapter: integrations.clickhouse_loom.adapter:create_adapter
+options:
+  model: gpt-5.6-luna
+  provider: openai-compatible
+  reasoning_effort: medium
+  api_key_env: OPENAI_API_KEY
+  base_url_env: OPENAI_BASE_URL
+  loom_url_env: LOOM_URL
+  loom_api_key_env: LOOM_API_KEY
+  loom_org_env: LOOM_ORG
+  loom_owner_email_env: LOOM_OWNER_EMAIL
+  deployment: self-hosted
+  auth: auto
+  namespace_prefix: dolphinbench
+  namespace_kind: memory
+  memory_cost_usd: 0
+  agent_name: dolphinbench
